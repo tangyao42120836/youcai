@@ -1,0 +1,3 @@
+const assert=require('node:assert/strict');const fs=require('node:fs');eval(fs.readFileSync(__dirname+'/parser.js','utf8')+`
+const r=parse('订单详情\\n极速达 农夫山泉 NFC超级浆果混合汁\\n300mL×6\\nx1\\n¥59.90\\n申请售后\\n极速达 和牛牛排脆（海盐黑胡椒味）178g\\nx1\\n支持7天无理由退货\\n¥99.90\\n申请售后\\n极速达 怡颗莓 黑莓375g\\nx1\\n¥34.90\\n申请售后\\n交易流水号');
+assert.equal(r.items.length,3);assert.deepEqual(r.items.map(x=>x.category),['饮品','零食','水果']);assert.equal(r.items[0].spec,'300mL×6');assert.deepEqual(r.items.map(x=>x.quantity),[1,1,1]);assert.equal(parse('未知商品\\nx1').items[0].category,'待确认');assert.equal(parse('未知商品 250g×2').items[0].spec,'250g×2');console.log('6 new assertions passed');`);
