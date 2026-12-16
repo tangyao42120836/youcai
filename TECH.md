@@ -39,3 +39,6 @@ GitHub Pages 仅托管代码，不提交真实订单、库存、密钥。无需�
 
 ## V0.8.2 按钮优化
 继承 V0.8.1 搜索交互。清单用完按钮统一宽度 76px，保留原有至少 44px 高度及样式，不改变业务逻辑。
+
+## V0.9
+新增 parseHemaDetail、classifyBase 与本地分类记忆键 youcai-category-memory-v1。分类记忆独立于库存备份，清除网站数据会丢失。回归测试 regression-v09.js 使用脱敏文本。
